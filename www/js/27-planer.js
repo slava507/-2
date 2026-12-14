@@ -128,5 +128,5 @@ const _r=render;render=function(){
  try{if(app&&ui.tab=='home'){const h=app.querySelector('.card.hero');const html=mini(td(),'Планёр на сегодня');if(h)h.insertAdjacentHTML('afterend',html);else app.insertAdjacentHTML('beforeend',html)}
   }catch(e){}
  return r};
-try{const g=G[1][1];if(!g.some(x=>x[0]=='tab:plan'))g.unshift(['tab:plan','🏆','Планёр','Задачи, медали, ссылки на подприложения']);if(!g.some(x=>x[0]=='tab:dg'))g.push(['tab:dg','📔','Дневник','Настроение и записи дня'])}catch(e){}
+try{const g=window.moreG[1][1];if(!g.some(x=>x[0]=='tab:plan'))g.unshift(['tab:plan','🏆','Планёр','Задачи, медали, ссылки на подприложения']);if(!g.some(x=>x[0]=='tab:dg'))g.push(['tab:dg','📔','Дневник','Настроение и записи дня'])}catch(e){}
 })();

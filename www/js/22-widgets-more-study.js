@@ -38,7 +38,7 @@ window.moveW=moveW;
 const G=[['Учёба',[['tab:subj','🎓','Предметы','Страницы предметов, пары, ДЗ, доски'],['tab:tpl','📄','Шаблоны','Шаблоны документов'],['tab:files','📁','Файлы','Хранилище файлов']]],
 ['Дела и тело',[['tab:fin','💰','Финансы','Неделя, месяц, список, калькулятор, цены'],['tab:stat','📊','Статистика','Как идут дела'],['tab:rnd','🎲','Рандомайзер','Выбор наугад']]],
 ['Творчество и мозг',[['tab:boards','🗂️','Доски','Бесконечное полотно'],['tab:graph','🕸','Граф связей','Как связаны заметки'],['tab:sparks','✨','Копилка искр','Фразы и образы'],['wkissue','📰','Выпуск недели','Итоги недели заметкой']]],
-['Вид и профиль',[['tab:profile','👤','Профиль','Имя, ФИО, группа, тема'],['ntest','🔔','Проверить уведомление','Тест уведомлений']]]];
+['Вид и профиль',[['tab:profile','👤','Профиль','Имя, ФИО, группа, тема'],['ntest','🔔','Проверить уведомление','Тест уведомлений']]]];window.moreG=G;
 const sec=(full,key)=>{const p=full.split('<h2>').find(x=>x.includes(key));return p?'<h2>'+p:''};
 function MP(){const f=_more.apply(this,arguments);return{prof:sec(f,'Профиль'),col:sec(f,'Цвета предметов'),exam:sec(f,'Экзамены и контрольные'),wid:sec(f,'Виджеты главной'),data:sec(f,'Данные')}}
 more=function(){const mw=S.mcfg.map(id=>{const x=nw(id);return x?wbox(id,x,false):''}).join('');return`<h1>Ещё</h1>`+G.map(([t,it])=>`<h2>${t}</h2><div class="card" style="padding:2px 14px">${it.map(([a,i,n,s])=>`<div class="app" data-a="${a}"><span class="ai">${i}</span><div><b>${n}</b><div class="mu">${s}</div></div><span class="mu">›</span></div>`).join('')}</div>`).join('')+(mw?'<h2>Виджеты</h2>'+mw:'')+`<div style="text-align:center;margin:22px 0 10px"><button class="g" id="mg">⚙️ Настройки интерфейса</button></div>`};
