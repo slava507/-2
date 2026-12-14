@@ -122,7 +122,7 @@
 Разделы: экспорт книги · версии · режим сочинения · копилка искр · граф · Эхо · живые блоки · Главная: «Сейчас» · одна строка · выпуск недели · клики · обёртки
 Функции: fl, chapters, M, cover, fb2, epub, put, build, snapV, spV, scan, gv, echo0, cands, rise0, core, parse, noteBy, qrun, issue
 
-### js/22-widgets-more-study.js (100 стр., 20 КБ)
+### js/22-widgets-more-study.js (100 стр., 21 КБ)
 Разделы: перетаскивание виджетов · Ещё · Учёба · настройки · свайпы · видео в заметках · общий render
 Функции: parts, nw, moveW, MP, M, gfill, hyd, post
 
@@ -216,8 +216,12 @@
 Разделы: 45: главная и основные разделы — единая редакционная иерархия · Главная: компактная сводка перед рабочими блоками · Учёба / задания · Трекер: из фиолетового в кофейно-оливковую атмосферу · Заметки: список как библиотека, редактор остаётся свободным
 Функции: addLead, enhance
 
-### js/46-sections-polish.js (33 стр., 9 КБ)
+### js/46-sections-polish.js (33 стр., 8 КБ)
 Разделы: v10.4 · Раздел «Ещё» и дополнительные пространства · More: compact directory · Secondary screens: common hierarchy
 Функции: itemHtml, moreHub, filter
+
+### js/47-planner-106.js (40 стр., 22 КБ)
+Разделы: Planner 10.6.0 — documents, widget studio, appearance, navigation and update hub
+Функции: docs, db, putBlob, docGetBlob, delBlob, docScreen, docForm, widgetStudio, appearance, customRender, saveDoc, uploadFiles, fileAction
 
 <!-- INDEX:END -->
