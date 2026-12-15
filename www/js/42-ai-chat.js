@@ -72,7 +72,6 @@ function open(){if(ov)return;ov=document.createElement('div');
 /* ---- карточка в «Ещё» ---- */
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-aio]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();open()},true);
 const card=()=>`<div class="card" data-aiw="1"><b>🤖 Помощник</b><div class="mu" style="margin:4px 0 8px">Спрашивай про расписание, ДЗ и заметки. Нужен вход в облако и интернет.</div><div class="row wrap"><button class="chip on" data-aio="1">Открыть чат</button></div></div>`;
-const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(ui.tab=='more'){const app=document.querySelector('#app');if(app&&app.children[0]&&!app.querySelector('[data-aiw="1"]'))app.children[0].insertAdjacentHTML('afterend',card())}}catch(e){}return r};
+
 window.__ai={ask,context,history:()=>HIST};
-try{if(ui.tab=='more')render()}catch(e){}
 })();

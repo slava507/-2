@@ -6,7 +6,7 @@ const B=window.__boot;if(!B)return;
 const BASE='https://slava507.github.io/hui/';
 const U={st:'',pend:0};let busy=0,last=0;
 const fmt=v=>{const d=new Date(v*1000);return d.toLocaleDateString('ru')+' '+d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})};
-const redraw=()=>{try{if(ui.tab=='more')render()}catch(e){}};
+const redraw=()=>{try{if(ui.tab=='updates')render()}catch(e){}};
 async function txt(u){const r=await B.WF(BASE+u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);const t=await r.text();if(!t.trim())throw new Error(u+' пусто');return t}
 async function check(manual){if(!B.NAT||busy)return;busy=1;last=Date.now();
  try{const m=JSON.parse(await txt('files.json'));
@@ -26,8 +26,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-lu
  if(k=='chk'){toast('Проверяю…');await check(true);toast(U.st||'Готово')}
  else if(k=='go')location.reload();
  else if(k=='web'){try{const ks=await caches.keys();await Promise.all(ks.map(x=>caches.delete(x)))}catch(e){}location.reload()}},true);
-const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(ui.tab=='more'){const app=document.querySelector('#app');if(app&&app.children[0]&&!app.querySelector('[data-luw="1"]'))app.children[0].insertAdjacentHTML('afterend',card())}}catch(e){}return r};
+window.__uCards=Object.assign(window.__uCards||{},{live:card});
 if(B.NAT){setTimeout(()=>check(),6000);setInterval(()=>{if(!document.hidden&&Date.now()-last>1800000)check()},300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>600000)check()})}
-try{if(ui.tab=='more')render()}catch(e){}
+try{if(ui.tab=='updates')render()}catch(e){}
 })();

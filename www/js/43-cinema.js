@@ -141,7 +141,7 @@ function body(){const c=ui.cin,L=flt(),kinds=c.kind=='all'?['f','s','b']:[c.kind
  return D.length?D.map(ticket).join(''):empty('🎟','Билетов пока нет.<br>Всё, что ты посмотрел или прочитал, соберётся здесь.')}
 function list(){const c=ui.cin,A=all(),n={fav:A.filter(m=>m.fav).length,want:A.filter(m=>m.st!='done').length,done:A.filter(m=>m.st=='done').length},rated=A.filter(m=>m.my),avg=rated.length?(rated.reduce((s,m)=>s+m.my,0)/rated.length).toFixed(1):'';
  return`<div class="ci"><div class="kbeam"></div><div class="kgr"></div><div class="kc">
- <div class="khd"><button class="kbk" data-a="tab:more">‹</button><div class="ktl"><small>личный</small><h1>КИНОЗАЛ</h1></div><button class="kbk" data-kx="set">⚙</button></div>
+ <div class="khd"><button class="kbk" data-a="tab:more">‹</button><div class="ktl"><small>личный</small><h1>КИНОЗАЛ</h1></div><div class="row" style="gap:6px"><button class="kbk" data-kx="exp" title="Экспорт">⤓</button><button class="kbk" data-kx="set">⚙</button></div></div>
  <div class="kst0">${A.length?A.length+' в коллекции'+(avg?' · средняя оценка '+avg:''):'твой личный кинотеатр и библиотека'}</div>
  <div class="kbulbs">${[...Array(22)].map((_,i)=>`<i style="--d:${(i*.23%1.6).toFixed(2)}s"></i>`).join('')}</div>
  <div class="ksg">${[['fav','♥ Любимое'],['want','🎯 Хочу'],['done','🎟 Просмотрено']].map(([k,v])=>`<button class="${c.sec==k?'on':''}" data-kx="sc:${k}">${v}<sup>${n[k]}</sup></button>`).join('')}</div>
@@ -213,6 +213,26 @@ function whereDlg(m){const q=encodeURIComponent(m.t+(m.year?' '+m.year:'')),qt=e
  dlg(`<div class="kdh"><b>${esc(m.t)}</b><button data-kx="wx">✕</button></div>${L.map(([n,u])=>`<a class="kg" style="display:block;text-align:center;margin:8px 0;text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}`)}
 function setDlg(){const k=KEY();const el=dlg(`<div class="kdh"><b>⚙ Ключ TMDB</b><button data-kx="sx">✕</button></div><div class="kh0">${BUILTIN?'✓ В приложение уже вшит ключ — вводить ничего не нужно. Поле ниже можно использовать, чтобы заменить его своим.<br><br>':''}Нужен для автопоиска фильмов и сериалов. Бесплатно: themoviedb.org → Настройки → API. Подойдёт короткий «API Key» или длинный «API Read Access Token» (начинается с eyJ).<br>Ключ хранится только на этом устройстве и в облако не уходит.</div><label>Ключ<input id="ks_k" value="${esc(k)}" placeholder="Вставь ключ" autocomplete="off"></label>
  <div class="kchs" style="margin-top:12px"><button class="kgb" data-kx="ssave">Сохранить и проверить</button><button class="kg" data-kx="sdel">Удалить ключ</button></div><div id="ks_m" class="kh0" style="margin-top:6px"></div>`);el.dataset.set=1}
+
+/* ---------- экспорт: фильмы, сериалы и книги по разделам ---------- */
+const XN={f:'Фильмы',s:'Сериалы',b:'Книги'},XP={f:'ф',s:'с',b:'к'};
+const cmTxt=m=>(m.cm||[]).map(c=>typeof c=='string'?c:(c&&(c.x||c.t||c.text))||'').filter(Boolean);
+function xList(kind){return all().filter(m=>!kind||m.kind==kind)}
+function xText(kind){const kinds=kind?[kind]:['f','s','b'];let o='# Кинозал · экспорт от '+new Date().toLocaleDateString('ru')+'\n# Строка: тип: Название (год); оценка; комментарии — этот файл можно вставить обратно через «Вставка списком»\n';
+ for(const k of kinds){const L=xList(k);o+='\n# ===== '+XN[k].toUpperCase()+' ('+L.length+') =====\n';
+  for(const st of ['want','now','done']){const G=L.filter(m=>(m.st||'want')==st);if(!G.length)continue;o+='\n# '+stLab(k,st)+' ('+G.length+')\n';
+   for(const m of G)o+=XP[k]+': '+[m.t+(m.year?' ('+m.year+')':''),m.my?m.my+'/10':'',...cmTxt(m),m.dir?(k=='b'?'автор: ':'реж.: ')+m.dir:'',m.fav?'♥':''].filter(Boolean).join('; ')+'\n'}}
+ return o}
+function xCsv(kind){const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',H=['Раздел','Статус','Название','Год','Оригинальное название','Режиссёр / автор','Жанры','Моя оценка','Рейтинг TMDB','Любимое','Дата','Комментарии'];
+ const rows=xList(kind).sort((a,b)=>a.kind<b.kind?-1:a.kind>b.kind?1:0).map(m=>[XN[m.kind],stLab(m.kind,m.st||'want'),m.t,m.year,m.ov,m.dir,(m.genres||[]).join(', '),m.my||'',m.rt||'',m.fav?'да':'',m.doneAt||'',cmTxt(m).join(' | ')].map(q).join(';'));
+ return '\ufeff'+[H.map(q).join(';'),...rows].join('\r\n')}
+function xJson(kind){const out={exported:new Date().toISOString()};for(const k of(kind?[kind]:['f','s','b']))out[XN[k]]=xList(k).map(({cov,...m})=>m);return JSON.stringify(out,null,1)}
+function xSave(fmt,kind){const nm='kinozal-'+(kind?{f:'filmy',s:'seriali',b:'knigi'}[kind]:'vse')+'-'+ymd(new Date())+'.'+fmt,L=xList(kind);if(!L.length)return toast('В этом разделе пока пусто');
+ const body=fmt=='txt'?xText(kind):fmt=='csv'?xCsv(kind):xJson(kind),type=fmt=='csv'?'text/csv;charset=utf-8':fmt=='json'?'application/json':'text/plain;charset=utf-8';
+ Promise.resolve(saveBlob(nm,new Blob([body],{type}))).then(()=>toast('✓ Экспорт: '+L.length+' записей')).catch(e=>toast('⚠ Не вышло: '+(e&&e.message||e)))}
+function expDlg(){const n=k=>xList(k).length,row=(k,t)=>`<div class="kh0" style="margin:12px 0 5px">${t} · ${k?n(k):xList().length}</div><div class="kchs">${['txt','csv','json'].map(f=>`<button class="kg" data-kex="${f}:${k}">${f.toUpperCase()}</button>`).join('')}</div>`;
+ dlg(`<div class="kdh"><b>⤓ Экспорт коллекции</b><button data-kx="wx">✕</button></div><div class="kh0">Выбери раздел и формат. TXT можно вставить обратно через «Вставка списком», CSV открывается в Excel, JSON — полная копия данных.</div>${row('','Всё сразу')}${row('f','🎬 Фильмы')}${row('s','📺 Сериалы')}${row('b','📖 Книги')}`)}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-kex]');if(!b)return;e.stopPropagation();e.preventDefault();const[f,k]=b.dataset.kex.split(':');xSave(f,k)},true);
 const closeSet=()=>document.querySelectorAll('.kdl[data-set]').forEach(x=>x.remove());
 
 
@@ -278,6 +298,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest?.('[data-k
   if(m){Object.assign(m,o);if(FM.cov)m.cov=FM.cov;const d=g('#kf_d');if(d)m.doneAt=d.value}
   else{const it={id:uid(),kind:FM.kind,genres:[],rt:0,cast:[],runtime:0,seasons:0,eps:0,pages:0,cov:FM.cov||null,st:FM.st,fav:FM.fav,my:0,cm:[],prog:'',ts:Date.now(),doneAt:FM.st=='done'?ymd(new Date()):'',...o};S.media.unshift(it);c.open=it.id;c.draft=''}
   FM.el.remove();FM=null;save();render();scrollTo(0,0);return toast('✓ Сохранено')}
+ if(a=='exp')return expDlg();
  if(a=='set')return setDlg();
  if(a=='wx'){el.closest('.kdl').remove();return}
  if(a=='sx')return closeSet();

@@ -16,7 +16,7 @@ if(id=='tests'){const Q=S.quiz||[];return`<div class="card"><div class="row sp">
 const _hv=hwView;hwView=function(){const h=_hv.apply(this,arguments);if(typeof h!='string')return h;const ex='<h2>🃏 Карточки · 🧪 Тесты</h2>'+studyW('cards')+studyW('tests'),m='<div style="text-align:center;margin:18px 0"><button class="g sm" data-hg="1">',i=h.lastIndexOf(m);return i>0?h.slice(0,i)+ex+h.slice(i):h+ex};
 const _tv=trkV;trkV=function(){return _tv.apply(this,arguments)};
 /* ---------- единый «Трекер»: привычки, настроение, цели, тренировки ---------- */
-const TRK4=[['trk','🔥 Привычки'],['mood','🌤 Настроение'],['plan','🏆 Планёр'],['wk','🏋 Тренировки']];
+const TRK4=[['trk','🔥 Привычки'],['mood','🌤 Настроение'],['plan','🏆 Планёр'],['wk','🏋 Тренировки'],['buy','🛒 Покупки']];
 document.addEventListener('click',e=>{const t=e.target,c=s=>t.closest?.(s);let b;if(b=c('[data-tv]')){e.stopPropagation();e.preventDefault();ui.tab=b.dataset.tv;ui.note=null;if(ui.tab=='wk')ui.wk=null;return render()}
 if(b=c('[data-wkgo]')){e.stopPropagation();e.preventDefault();ui.tab='wk';ui.wk={mode:'day',id:b.dataset.wkgo};return render()}
 if(b=c('[data-qcd]')){e.stopPropagation();e.preventDefault();const z=ui.qz,T=(S.quiz||[]).find(x=>x.id==z.id);S.decks=S.decks||[];S.decks.push({id:uid(),n:'Ошибки: '+(T?T.n:'тест'),cards:z.rv.map(r=>({id:uid(),f:esc2(r.q),b:esc2(r.ca||r.ex||''),lv:0,due:0}))});save();toast('Колода «Ошибки» создана, она в карточках');return}},true);
@@ -51,7 +51,7 @@ document.addEventListener('change',e=>{if(e.target.id=='bkf'&&e.target.files[0])
 /* ---------- общий render ---------- */
 let comp=0;document.addEventListener('compositionstart',()=>comp=1,true);document.addEventListener('compositionend',()=>{comp=0},true);let dfr=0;
 const _r=render;render=function(){const ae=document.activeElement;if(comp&&ae&&ae.isContentEditable){clearTimeout(dfr);dfr=setTimeout(()=>render(),250);return}_r.apply(this,arguments);const t=ui.tab,app=document.querySelector('#app');
-document.body.classList.toggle('trk4',['trk','mood','plan'].includes(t)||(t=='wk'&&!ui.wk));
-if(app&&(['trk','mood','plan'].includes(t)||(t=='wk'&&!ui.wk))){app.querySelectorAll('[data-a="tab:more"]').forEach(x=>x.remove());app.insertAdjacentHTML('afterbegin',`<div class="seg">${TRK4.map(([k,v])=>`<button class="${t==k?'on':''}" data-tv="${k}">${v}</button>`).join('')}</div>`)}
-if(app&&['cards','quiz','sr'].includes(t))app.querySelectorAll('[data-a="tab:more"]').forEach(x=>x.setAttribute('data-a','tab:hw'));const nb2=document.querySelectorAll('#nav button'),ai=t=='home'?0:['sched','hw','study3','cards','quiz','sr'].includes(t)?1:['trk','mood','plan','wk'].includes(t)?2:t=='notes'?3:4;nb2.forEach((b,i)=>b.classList.toggle('on',i==ai))};
+document.body.classList.toggle('trk4',['trk','mood','plan','buy'].includes(t)||(t=='wk'&&!ui.wk));
+if(app&&(['trk','mood','plan','buy'].includes(t)||(t=='wk'&&!ui.wk))){app.querySelectorAll('[data-a="tab:more"]').forEach(x=>x.remove());app.insertAdjacentHTML('afterbegin',`<div class="seg">${TRK4.map(([k,v])=>`<button class="${t==k?'on':''}" data-tv="${k}">${v}</button>`).join('')}</div>`)}
+if(app&&['cards','quiz','sr'].includes(t))app.querySelectorAll('[data-a="tab:more"]').forEach(x=>x.setAttribute('data-a','tab:hw'));const nb2=document.querySelectorAll('#nav button'),ai=t=='home'?0:['sched','hw','study3','cards','quiz','sr'].includes(t)?1:['trk','mood','plan','wk','buy'].includes(t)?2:t=='notes'?3:4;nb2.forEach((b,i)=>b.classList.toggle('on',i==ai))};
 })();

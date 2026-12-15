@@ -100,7 +100,7 @@ function more(){
 function render(){
  document.documentElement.dataset.theme=S.theme=='auto'?'':S.theme;
  $('#nav').innerHTML=[['home','🏠','Главная'],['sched','📅','Расписание'],['hw','📚','ДЗ'],['trk','🔥','Трекер'],['notes','📝','Заметки'],['more','⋯','Ещё']].map(([k,i,t])=>`<button class="${ui.tab==k?'on':''}" data-a="tab:${k}"><b>${i}</b>${t}</button>`).join('');
- $('#app').innerHTML={home,sched,hw:hwView,notes,more,search,files:filesV,tpl:tplV,trk:trkV,stat:statV,dg:dgV,quiz:quizV,cards:cardsV,wk:wkV,thm:thmV,shop:shopV,rnd:rndV,updates:updatesV}[ui.tab]()}
+ $('#app').innerHTML={home,sched,hw:hwView,notes,more,search,files:filesV,tpl:tplV,trk:trkV,stat:statV,dg:dgV,quiz:quizV,cards:cardsV,wk:wkV,thm:thmV,shop:shopV,rnd:rndV,updates:()=>window.updatesV(),buy:()=>window.buyV()}[ui.tab]()}
 /* actions */
 let fmt='w';
 document.addEventListener('click',async ev=>{

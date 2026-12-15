@@ -124,7 +124,7 @@ window.scheduleSync=run;
 
 /* ---- карточка в «Ещё» и окна ---- */
 const fmt=t=>{const d=new Date(t);return pad(d.getDate())+'.'+pad(d.getMonth()+1)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-const redraw=()=>{try{if(ui.tab=='more'&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))render()}catch(e){}};
+const redraw=()=>{try{if(ui.tab=='updates'&&!(document.activeElement&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)))render()}catch(e){}};
 function card(){const url=norm(S.icsUrl),group=String(S.mirrorGroup||'').trim(),mode=S.schedSrc||'auto';
  if(!url&&!group)return`<div class="card" data-scw="1"><b>📅 Расписание само</b><div class="mu" style="margin:4px 0 8px">Укажи ссылку на календарь или группу с sevsu.su, и приложение будет само обновлять расписание, когда есть интернет.</div><div class="row wrap"><button class="chip on" data-sc="link">⚙ Настроить</button></div></div>`;
  const ch=ST.change&&ST.changeAt?`<br>Последнее изменение (${fmt(ST.changeAt)}): ${esc(ST.change.text)}`:'';
@@ -157,7 +157,7 @@ async function diagModal(){const d=overlay('<b>🩺 Проверка ссылк�
  box.textContent=rep}
 document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-sc]');if(!b)return;e.stopImmediatePropagation();e.preventDefault();const k=b.dataset.sc;
  if(k=='link')linkModal();else if(k=='diag')diagModal();else if(k=='now'){toast('Обновляю…');await run(true);redraw()}},true);
-const _r=render;render=function(){const r=_r.apply(this,arguments);try{if(ui.tab=='more'){const app=document.querySelector('#app');if(app&&app.children[0]&&!app.querySelector('[data-scw="1"]'))app.children[0].insertAdjacentHTML('afterend',card())}}catch(e){}return r};
+window.__uCards=Object.assign(window.__uCards||{},{sched:card});
 
 /* ---- группа по умолчанию (можно сменить в «Источник») ---- */
 if(S.mirrorGroup===undefined){S.mirrorGroup='ПОфк/б-26-1-о';try{save()}catch(e){}}
@@ -167,5 +167,5 @@ setTimeout(()=>run(false),4000);
 window.addEventListener('online',()=>setTimeout(()=>run(false),1500));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)run(false)});
 setInterval(()=>{if(!document.hidden)run(false)},30*60e3);
-try{if(ui.tab=='more')render()}catch(e){}
+try{if(ui.tab=='updates')render()}catch(e){}
 })();

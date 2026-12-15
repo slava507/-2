@@ -1,5 +1,5 @@
 /* ===== Обновление: шаблоны заметок · ДЗ с пары · автокопии · настройка главной и оформления ===== */
-window.BUILD='2026-12-14 · v10.5.0 · Единый релиз';
+window.BUILD='2026-12-15 · v10.7.0 · Порядок в «Ещё», покупки, цвета';
 (function(){
 const st=document.createElement('style');st.textContent=`
 .tplb{width:100%;text-align:left;margin:6px 0;display:flex;gap:10px;align-items:center}.tplb .tx2{flex:1;min-width:0}.tplb small{display:block;opacity:.65;font-size:12px}
@@ -46,7 +46,7 @@ async function autoBak(){if(!isNat())return null;const{Filesystem}=Capacitor.Plu
  try{const l=await Filesystem.readdir({path:'PlannerBackups',directory:'EXTERNAL'}),fs=(l.files||[]).map(f=>f.name||f).filter(n=>/^planner-auto-/.test(n)).sort();while(fs.length>4)await Filesystem.deleteFile({path:'PlannerBackups/'+fs.shift(),directory:'EXTERNAL'})}catch(_){}
  S.lastAuto=Date.now();save();return nm}
 async function runAuto(manual){try{if(!isNat()){if(manual){const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='planner-'+ymd(new Date())+'.json';a.click();S.lastAuto=Date.now();save()}return}
- const n=await autoBak();if(n){toast('💾 Копия сохранена: '+n);if(ui.tab=='more')render()}}catch(e){toast('⚠ Автокопия не вышла: '+(e.message||e))}}
+ const n=await autoBak();if(n){toast('💾 Копия сохранена: '+n);if(ui.tab=='updates')render()}}catch(e){toast('⚠ Автокопия не вышла: '+(e.message||e))}}
 function dueAuto(){return isNat()&&S.autoBak!==false&&(!S.lastAuto||Date.now()-S.lastAuto>7*864e5)}
 setTimeout(()=>{if(dueAuto())runAuto(false)},4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dueAuto())runAuto(false)});
 const fmtD=t=>{const d=new Date(t);return d.toLocaleDateString('ru')+' '+d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})};
@@ -100,10 +100,10 @@ function theme(){document.documentElement.style.setProperty('--ac',S.accent||ACC
  if(S.tod!==false)bg=h>=5&&h<11?'radial-gradient(90% 55% at 20% 0%,#ffb86b30,transparent 70%)':h>=11&&h<17?'radial-gradient(90% 50% at 80% 0%,#6bd0ff1a,transparent 70%)':h>=17&&h<22?'radial-gradient(90% 55% at 80% 0%,#c06bff33,transparent 70%),radial-gradient(70% 40% at 0% 100%,#ff5e7e22,transparent 70%)':'linear-gradient(#05081a99,#05081a55)';
  tod.style.background=bg}
 setInterval(theme,600000);
-/* обёртка рендера */
+window.__uCards=Object.assign(window.__uCards||{},{backup:moreCards});
+ /* обёртка рендера */
 const _r=render;render=function(){const r=_r.apply(this,arguments);try{theme();
  if(ui.tab=='home')homeApply();
- if(ui.tab=='more'){const app=$a();if(app&&!app.querySelector('[data-u35="1"]'))app.children[0].insertAdjacentHTML('afterend',moreCards())}
  }catch(e){}return r};
 try{theme()}catch(e){}
 })();

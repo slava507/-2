@@ -122,7 +122,7 @@
 Разделы: экспорт книги · версии · режим сочинения · копилка искр · граф · Эхо · живые блоки · Главная: «Сейчас» · одна строка · выпуск недели · клики · обёртки
 Функции: fl, chapters, M, cover, fb2, epub, put, build, snapV, spV, scan, gv, echo0, cands, rise0, core, parse, noteBy, qrun, issue
 
-### js/22-widgets-more-study.js (100 стр., 21 КБ)
+### js/22-widgets-more-study.js (100 стр., 22 КБ)
 Разделы: перетаскивание виджетов · Ещё · Учёба · настройки · свайпы · видео в заметках · общий render
 Функции: parts, nw, moveW, MP, M, gfill, hyd, post
 
@@ -174,7 +174,7 @@
 Функции: enter, flames
 
 ### js/35-update-pack.js (110 стр., 13 КБ)
-Разделы: Обновление: шаблоны заметок · ДЗ с пары · автокопии · настройка главной и оформления · ШАБЛОНЫ ЗАМЕТОК · ДЗ С ПАРЫ · АВТОКОПИИ · ГЛАВНАЯ: порядок · скрытие · размер · оформление · оформление: акцент и время суток · обёртка рендера
+Разделы: Обновление: шаблоны заметок · ДЗ с пары · автокопии · настройка главной и оформления · ШАБЛОНЫ ЗАМЕТОК · ДЗ С ПАРЫ · АВТОКОПИИ · ГЛАВНАЯ: порядок · скрытие · размер · оформление · оформление: акцент и время суток
 Функции: putBlocks, autoBak, runAuto, dueAuto, moreCards, kids, homeApply, theme
 
 ### js/36-periods.js (82 стр., 8 КБ)
@@ -200,15 +200,15 @@
 Разделы: более терпимый разбор .ics: время в UTC (Z) переводится в местное, у занятий всегда стабильный id, отменённые помечаются · скачивание: пробуем несколько способов подряд · второй источник: зеркало sevsu.su (API /api/schedule?group=…&week=N) · что изменилось в будущих занятиях · карточка в «Ещё» и окна · группа по умолчанию (можно сменить в «Источник») · когда пробуем обновить
 Функции: H, parse, once, fetchText, fetchICS, semStartFromSite, mapLesson, loadMirror, diff, run, card, overlay, linkModal, diagModal
 
-### js/42-ai-chat.js (79 стр., 8 КБ)
+### js/42-ai-chat.js (78 стр., 7 КБ)
 Разделы: что знает помощник о тебе · запрос · окно чата · карточка в «Ещё»
 Функции: context, ask, draw, open
 
-### js/43-cinema.js (321 стр., 44 КБ)
-Разделы: ↓↓↓ ВСТАВЬ СВОЙ КЛЮЧ TMDB МЕЖДУ КАВЫЧКАМИ (тогда вводить его в приложении не нужно) ↓↓↓ · страница записи · занавес · окна · обложки · сеть: TMDB и Open Library · разделы · страница записи · эффекты · окна · вставка списком · действия · экран и кнопка в «Ещё»
-Функции: pst, hyd, grab, saveCov, tm, tmSearch, tmFull, olSearch, olFull, flt, body, list, detail, view, gold, curtain, dlg, closeD, addDlg, dchips, paintRes, pick, formDlg, whereDlg, setDlg, parseList, findOne, impDlg, ichips, runImp
+### js/43-cinema.js (342 стр., 47 КБ)
+Разделы: ↓↓↓ ВСТАВЬ СВОЙ КЛЮЧ TMDB МЕЖДУ КАВЫЧКАМИ (тогда вводить его в приложении не нужно) ↓↓↓ · страница записи · занавес · окна · обложки · сеть: TMDB и Open Library · разделы · страница записи · эффекты · окна · экспорт: фильмы, сериалы и книги по разделам · вставка списком · действия · экран и кнопка в «Ещё»
+Функции: pst, hyd, grab, saveCov, tm, tmSearch, tmFull, olSearch, olFull, flt, body, list, detail, view, gold, curtain, dlg, closeD, addDlg, dchips, paintRes, pick, formDlg, whereDlg, setDlg, xList, xText, xCsv, xJson, xSave, expDlg, parseList, findOne, impDlg, ichips, runImp
 
-### js/44-premium-ui.js (116 стр., 13 КБ)
+### js/44-premium-ui.js (118 стр., 14 КБ)
 Разделы: 44: тёплая премиальная оболочка интерфейса + центр обновлений · Короткие маршруты собирают разрозненные инструменты в понятные группы.
 Функции: updatesV, polishRenderedView
 
@@ -216,12 +216,19 @@
 Разделы: 45: главная и основные разделы — единая редакционная иерархия · Главная: компактная сводка перед рабочими блоками · Учёба / задания · Трекер: из фиолетового в кофейно-оливковую атмосферу · Заметки: список как библиотека, редактор остаётся свободным
 Функции: addLead, enhance
 
-### js/46-sections-polish.js (33 стр., 8 КБ)
+### js/46-sections-polish.js (32 стр., 8 КБ)
 Разделы: v10.4 · Раздел «Ещё» и дополнительные пространства · More: compact directory · Secondary screens: common hierarchy
 Функции: itemHtml, moreHub, filter
 
-### js/47-planner-106.js (40 стр., 22 КБ)
+### js/47-planner-106.js (36 стр., 16 КБ)
 Разделы: Planner 10.6.0 — documents, widget studio, appearance, navigation and update hub
-Функции: docs, db, putBlob, docGetBlob, delBlob, docScreen, docForm, widgetStudio, appearance, customRender, saveDoc, uploadFiles, fileAction
+Функции: docs, db, putBlob, docGetBlob, delBlob, docScreen, docForm, widgetStudio, ifaceV, customRender, saveDoc, uploadFiles, fileAction
+
+### js/48-buy-list.js (54 стр., 6 КБ)
+Функции: lists, cur, buyV, redraw, add
+
+### js/49-colors.js (96 стр., 11 КБ)
+Разделы: экран «Цвета и фон» · единый вид: старые фиолетово-розовые элементы → цвета темы · панель форматирования в заметках и плашка при выделении
+Функции: derive, css49, apply, draft, check, preview, appearanceV, live
 
 <!-- INDEX:END -->
