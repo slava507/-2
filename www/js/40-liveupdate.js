@@ -3,7 +3,7 @@
    На сайте обновления подтягивает сервис-воркер. ===== */
 (function(){
 const B=window.__boot;if(!B)return;
-const BASE='https://slava507.github.io/hui/';
+const BASE='https://slava507.github.io/-2/';
 const U={st:'',pend:0};let busy=0,last=0;
 const fmt=v=>{const d=new Date(v*1000);return d.toLocaleDateString('ru')+' '+d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})};
 const redraw=()=>{try{if(ui.tab=='updates')render()}catch(e){}};
