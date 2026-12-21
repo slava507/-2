@@ -4,11 +4,12 @@
    на которые больше нет ссылок в данных приложения. ===== */
 (function(){
 'use strict';
-window.BUILD='2026-12-21 · v10.8.0 · Место в облаке, живые обновления сайта';
+window.BUILD='2026-12-21 · v10.8.1 · Полосочка заполненности облака';
 const api=window.cloudApi;if(!api)return;
 const NAMES=['fid','k','bgk','img','key'],PFX=/^(vid|dp):[\w.-]+$/;
 const U={st:'',busy:0,bytes:0,count:0,missing:0,orph:[],orphBytes:0,loaded:0,uid:'',tryAt:0};
-const fmtB=n=>{if(!n)return '0 КБ';if(n<1024)return n+' Б';if(n<1048576)return (n/1024).toFixed(0)+' КБ';return (n/1048576).toFixed(1)+' МБ'};
+const fmtB=n=>{if(!n)return '0 КБ';if(n<1024)return n+' Б';if(n<1048576)return (n/1024).toFixed(0)+' КБ';if(n<1073741824)return (n/1048576).toFixed(1)+' МБ';return (n/1073741824).toFixed(2)+' ГБ'};
+const LIMIT=1073741824; /* бесплатный план Supabase: 1 ГБ на проект */
 const fmtT=t=>{const d=new Date(t);return d.toLocaleDateString('ru')+' '+d.toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})};
 
 /* ключи файлов, на которые сейчас ссылаются данные (то же правило, что в 39-cloud.js) */
@@ -66,7 +67,10 @@ function block(){
  if(!api.ok())return '';
  const st=U.busy?'Обновляю…':(U.st||'Нажми «Проверить», чтобы узнать, сколько занято.');
  const extra=U.loaded?(U.orph.length?'Лишних файлов: '+U.orph.length+' на '+fmtB(U.orphBytes):'Лишних файлов нет')+(U.missing?'<br>Ещё не в облаке: '+U.missing+' файл(ов)':''):'';
- return `<div class="card" data-cs="1"><b>💾 Место в облаке</b><div class="mu" style="margin:4px 0 8px">${U.loaded?'Файлов: '+U.count+' · занято '+fmtB(U.bytes):'Занято в облаке: пока не считал'}${extra?'<br>'+extra:''}<br>${esc(st)}</div><div class="row wrap"><button class="chip" data-cs="now">${U.busy?'…':'Проверить'}</button>${U.orph.length?'<button class="chip" data-cs="clean">🧹 Удалить лишние ('+U.orph.length+')</button>':''}</div></div>`;
+ const pct=U.loaded?Math.min(100,Math.round(U.bytes/LIMIT*1000)/10):0;
+ const col=pct>=90?'#c0392b':pct>=70?'#d98a2b':'var(--olive)';
+ const bar=`<div class="cs-prog" style="height:8px;border-radius:20px;background:color-mix(in srgb,var(--tx) 12%,transparent);overflow:hidden;margin:8px 0 6px"><i style="display:block;height:100%;width:${pct}%;background:${col};border-radius:20px;transition:width .35s ease"></i></div>`;
+ return `<div class="card" data-cs="1"><b>💾 Место в облаке</b>${U.loaded?bar:''}<div class="mu" style="margin:4px 0 8px">${U.loaded?'Файлов: '+U.count+' · занято '+fmtB(U.bytes)+' из 1 ГБ ('+(pct<1&&pct>0?'меньше 1':pct)+'%)':'Занято в облаке: пока не считал'}${extra?'<br>'+extra:''}<br>${esc(st)}</div><div class="row wrap"><button class="chip" data-cs="now">${U.busy?'…':'Проверить'}</button>${U.orph.length?'<button class="chip" data-cs="clean">🧹 Удалить лишние ('+U.orph.length+')</button>':''}</div></div>`;
 }
 const redraw=()=>{try{if(ui.tab!='more')return;const a=document.querySelector('#app [data-cs="1"]');if(a){const h=block();if(h)a.outerHTML=h;else a.remove()}}catch(e){}};
 
