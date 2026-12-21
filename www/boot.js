@@ -2,7 +2,7 @@
    (IndexedDB 'plboot'), берёт файлы из него; при сбое старта откатывается на встроенную версию.
    Этот файл сам обновлением не меняется — держи его маленьким и стабильным. ===== */
 (function(){
-var W=window,D=document,LS=W.localStorage;
+var W=window,D=document,A=W.localStorage;
 var NAT=!!(W.Capacitor&&W.Capacitor.isNativePlatform&&W.Capacitor.isNativePlatform());
 var WF=function(){return(W.CapacitorWebFetch||W.fetch).apply(W,arguments)};
 function db(){return new Promise(function(res,rej){var r=indexedDB.open('plboot',1);r.onupgradeneeded=function(){r.result.createObjectStore('o')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
@@ -28,7 +28,7 @@ async function main(){
  }
  var err=null;
  for(var i=0;i<list.length;i++){
-  var name=list[i],url='js/'+name;
+  var name=list[i],url='js/'+name+((!NAT&&!ov)?'?v='+man.v:'');
   if(ov){var t=ov.js[name];if(t==null){err='нет файла '+name;break}url=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));blobs.push(url)}
   try{await loadOne(url)}catch(e){err=String(e.message||e);if(ov)break}
  }
