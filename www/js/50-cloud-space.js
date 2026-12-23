@@ -66,6 +66,7 @@ async function clean(){
 function block(){
  if(!api.ok())return '';
  const st=U.busy?'Обновляю…':(U.st||'Нажми «Проверить», чтобы узнать, сколько занято.');
+ if(U.busy)return `<div class="card" data-cs="1"><b>💾 Место в облаке</b><div class="sk" style="height:8px;border-radius:20px;margin:10px 0 8px"></div><div class="sk" style="height:12px;width:58%;margin-bottom:8px"></div><div class="mu">${esc(st)}</div></div>`;
  const extra=U.loaded?(U.orph.length?'Лишних файлов: '+U.orph.length+' на '+fmtB(U.orphBytes):'Лишних файлов нет')+(U.missing?'<br>Ещё не в облаке: '+U.missing+' файл(ов)':''):'';
  const pct=U.loaded?Math.min(100,Math.round(U.bytes/LIMIT*1000)/10):0;
  const col=pct>=90?'#c0392b':pct>=70?'#d98a2b':'var(--olive)';
